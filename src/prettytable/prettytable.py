@@ -1740,7 +1740,7 @@ class PrettyTable:
     def _set_rst_style(self) -> None:
         self.header = True
         self.border = True
-        self._hrules = HRuleStyle.HEADER
+        self._hrules = HRuleStyle.ALL
         self._vrules = VRuleStyle.ALL
         self.padding_width = 1
         self.left_padding_width = 1
