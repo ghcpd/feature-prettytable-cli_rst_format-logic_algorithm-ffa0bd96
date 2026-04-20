@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-ffa0bd96_claude-opus-4.6_n2wt9dnv/repo  (read & edit files here)
+- Docker container: bugbash-df9f588f  (test here, repo mounted at /repo)
+
+## Problem Statement
+## RST-style tables missing row separators after recent update
+
+Hi, I've been using prettytable for generating documentation and after upgrading to the latest version, my RST-formatted tables look completely wrong.
+
+Previously when I used the RST table style, I'd get nice grid tables with horizontal lines between every row, like you'd expect in reStructuredText documentation. Now the output only has a line under the header — all the data rows just run together without any separators between them. There's also no bottom border line anymore.
+
+The tables used to render correctly in Sphinx and on GitHub, but now the RST is malformed and my documentation build is complaining about invalid table markup. It seems like only the header separator (the one with equals signs) is still showing up, but all the regular dashes between rows are gone.
+
+I'm using Python 3.12 on Ubuntu. I set up the table, call set_style with the RST style, and then get the string output. Nothing fancy. This was working fine before the update.
+
+Here's roughly what I'm seeing — instead of a proper grid table with separators everywhere, I just get the header block and then all the data rows smushed together. The equals-sign header line is still there but none of the dash lines between rows.
+
+I thought maybe it was a rendering issue on my end or maybe some dependency changed, but I tried on a fresh virtualenv and same result. Could this be related to some refactoring of the table styles? Or maybe a config default got changed somewhere?
+
+This is blocking our documentation release pipeline since the RST tables don't pass validation anymore.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-df9f588f bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-ffa0bd96_claude-opus-4.6_n2wt9dnv/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-df9f588f bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_output_without_header tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-ffa0bd96_claude-opus-4.6_n2wt9dnv/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-ffa0bd96_claude-opus-4.6_n2wt9dnv/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-df9f588f bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_header_uses_equals tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_output_without_header tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-cli_rst_format-logic_algorithm-ffa0bd96_claude-opus-4.6_n2wt9dnv/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
